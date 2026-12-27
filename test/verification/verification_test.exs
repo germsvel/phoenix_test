@@ -295,8 +295,20 @@ defmodule PhoenixTest.VerificationTest do
     |> visit("/verify/#{run_id}/#{kind}")
     |> click_button("Save Defaults")
 
+    # Native form posts use CRLF, while LiveView sends the textarea's LF line endings.
+    notes =
+      case kind do
+        "live" -> "  First line\n\n    Second line\n"
+        "static" -> "  First line\r\n\r\n    Second line\r\n"
+      end
+
     expected_params = %{
-      "person" => %{"choice" => "selected", "default_text" => "Original", "default_choice" => "first"}
+      "person" => %{
+        "choice" => "selected",
+        "default_text" => "Original",
+        "default_choice" => "first",
+        "notes" => notes
+      }
     }
 
     expected =

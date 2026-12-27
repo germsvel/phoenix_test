@@ -248,7 +248,7 @@ defmodule PhoenixTest.Static do
         Form.put_button_data(form, form.submit_button)
       end)
 
-    to_submit = FormPayload.new(FormData.override(form.form_data, form_data))
+    to_submit = build_payload(form, ActiveForm.new(form_data: form_data))
 
     session
     |> Map.put(:active_form, ActiveForm.new())
@@ -322,7 +322,7 @@ defmodule PhoenixTest.Static do
   defp build_payload(form, active_form \\ ActiveForm.new()) do
     form.form_data
     |> FormData.override(active_form.form_data)
-    |> FormPayload.new()
+    |> FormPayload.for_static_submit()
     |> FormPayload.add_form_data(active_form.uploads)
   end
 
