@@ -5,6 +5,6 @@
     "install-browser": "playwright install chromium"
   },
   "devDependencies": {
-    "playwright": "1.56.1"
+    "playwright": "1.66.1"
   }
 }
