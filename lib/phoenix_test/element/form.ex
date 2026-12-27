@@ -133,7 +133,7 @@ defmodule PhoenixTest.Element.Form do
   end
 
   defp append_form_field(form_data, "textarea", element) do
-    FormData.add_data(form_data, to_form_field(element))
+    FormData.add_data(form_data, Html.attribute(element, "name"), LazyHTML.text(element))
   end
 
   defp append_form_field(form_data, "select", select) do
@@ -147,15 +147,6 @@ defmodule PhoenixTest.Element.Form do
       [value] -> FormData.add_data(form_data, Html.attribute(select, "name"), value)
       many -> FormData.add_data(form_data, Html.attribute(select, "name"), many)
     end
-  end
-
-  defp to_form_field(element) do
-    to_form_field(element, element)
-  end
-
-  defp to_form_field(name_element, value_element) do
-    name = Html.attribute(name_element, "name")
-    {name, element_value(value_element)}
   end
 
   defp element_value(element) do
