@@ -4,8 +4,20 @@ defmodule PhoenixTest.FormPayload do
   alias PhoenixTest.FormData
 
   def new(%FormData{} = form_data) do
+    encode(FormData.to_list(form_data))
+  end
+
+  def for_static_submit(%FormData{} = form_data) do
     form_data
     |> FormData.to_list()
+    |> Enum.map(fn {name, value} -> {normalize_newlines(name), normalize_newlines(value)} end)
+    |> encode()
+  end
+
+  defp normalize_newlines(text), do: String.replace(text, ~r/\r\n|\r|\n/, "\r\n")
+
+  defp encode(fields) do
+    fields
     |> Enum.map_join("&", fn {key, value} ->
       "#{URI.encode_www_form(key)}=#{if(value, do: URI.encode_www_form(value))}"
     end)

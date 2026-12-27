@@ -119,6 +119,7 @@ defmodule PhoenixTest.WebApp.VerificationController do
             <option value="first">First</option>
             <option value="second">Second</option>
           </select>
+          <textarea name="person[notes]">  First line\n\n    Second line\n</textarea>
           <button type="submit">Save Defaults</button>
         </form>
         <form id="verification-disabled-readonly-form" action="/verify/#{run_id}/static" method="post">

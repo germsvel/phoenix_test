@@ -164,6 +164,14 @@ defmodule PhoenixTest.FormPayloadTest do
     end
   end
 
+  test "static submissions convert line breaks to CRLF without doubling existing CRLF" do
+    form_data = FormData.add_data(FormData.new(), "person[notes]", "one\ntwo\rthree\r\nfour")
+
+    assert FormPayload.for_static_submit(form_data) == %{
+             "person" => %{"notes" => "one\r\ntwo\r\nthree\r\nfour"}
+           }
+  end
+
   describe "add_form_data" do
     test "adds new top-level data" do
       payload = %{"name" => "Frodo"}
