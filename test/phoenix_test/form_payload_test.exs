@@ -36,9 +36,7 @@ defmodule PhoenixTest.FormPayloadTest do
         <input name="radio" type="radio" value="not_checked" />
         <input name="radio" type="radio" value="checked" checked />
 
-        <textarea name="textarea">
-          Default text
-        </textarea>
+        <textarea name="textarea">Default text</textarea>
       </form>
       """
 
@@ -55,6 +53,15 @@ defmodule PhoenixTest.FormPayloadTest do
                "radio" => "checked",
                "textarea" => "Default text"
              } = FormPayload.new(form.form_data)
+    end
+
+    test "preserves newlines and indentation in prepopulated textareas" do
+      notes = "First line\n\n    Indented line\n"
+      html = ~s(<form><textarea name="notes">#{notes}</textarea></form>)
+
+      form = Form.find!(html, "form")
+
+      assert FormPayload.new(form.form_data) == %{"notes" => notes}
     end
 
     test "multiple checkbox values named with [] resolve to a list in order of their appearance" do

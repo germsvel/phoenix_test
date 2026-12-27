@@ -160,9 +160,7 @@ defmodule PhoenixTest.Element.FormTest do
         <input name="radio" type="radio" value="not_checked" />
         <input name="radio" type="radio" value="checked" checked />
 
-        <textarea name="textarea">
-          Default text
-        </textarea>
+        <textarea name="textarea">Default text</textarea>
       </form>
       """
 
